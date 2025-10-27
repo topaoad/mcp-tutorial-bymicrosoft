@@ -207,11 +207,37 @@ mcp-tutorial-bymicrosoft/
 - **TypeScript**: 型安全な開発
 - **@modelcontextprotocol/sdk**: MCP の公式 SDK
 - **Zod**: スキーマバリデーション
+- **stdio トランスポート**: 標準入出力を使用した通信（MCP推奨方式）
 
 ### LLM統合クライアント
 - **OpenAI SDK**: LLM統合とFunction Calling
 - **dotenv**: 環境変数管理
 - **GitHub Models** または **OpenAI API**: LLMバックエンド
+
+## 🔌 stdio トランスポートについて
+
+このプロジェクトは、MCP仕様で推奨される**stdioトランスポート**を使用しています。
+
+### stdioトランスポートとは？
+
+標準入力(stdin)と標準出力(stdout)を使用してクライアント・サーバー間で通信する方式です。
+
+**通信の流れ:**
+```
+クライアント  ←──stdin──→  MCPサーバー
+             ←─stdout─→
+             ←─stderr─→  (ログのみ)
+```
+
+### メリット
+
+- ✅ シンプルで軽量
+- ✅ Webサーバー設定が不要
+- ✅ セキュアなローカル通信
+- ✅ デバッグが容易
+- ✅ 2025年のMCP仕様で推奨
+
+詳しくは [stdio トランスポート完全ガイド](./docs/stdio-transport-guide.md) をご覧ください。
 
 ## エラーハンドリング
 
