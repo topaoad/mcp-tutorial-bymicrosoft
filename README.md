@@ -239,6 +239,40 @@ mcp-tutorial-bymicrosoft/
 
 詳しくは [stdio トランスポート完全ガイド](./docs/stdio-transport-guide.md) をご覧ください。
 
+### 📚 HTTPトランスポートについて
+
+MCPでは、HTTP環境用に以下のトランスポートが利用可能です：
+
+#### ✅ Streamable HTTP（推奨）
+MCP SDK v1.20.1+で提供される現代的なHTTPストリーミングトランスポート。
+
+**主な機能:**
+- セッション管理
+- 自動再接続・レジューム
+- OAuth認証
+- DNS Rebinding保護
+- 本番環境に最適
+
+詳細: [Streamable HTTP完全ガイド](./docs/streamable-http-guide.md)
+
+#### ⚠️ SSE（レガシー・非推奨）
+従来のServer-Sent Eventsベースのトランスポート。
+
+このプロジェクトには、**学習目的**でSSEの参考実装が含まれています：
+- `src-http/` - SSEサーバー側の参考実装
+- `client/src-http/` - SSEクライアント側の参考実装
+
+**これらは概念理解のためのコードです。新規プロジェクトでは使用しないでください。**
+
+詳細は以下を参照：
+- [Streamable HTTP完全ガイド](./docs/streamable-http-guide.md)
+- [HTTPストリーミング（SSE）ガイド](./docs/http-streaming-guide.md)
+- [トランスポート比較](./docs/transport-comparison.md)
+
+**推奨トランスポート:**
+- ローカル実行: **stdio**
+- クラウド/Web環境: **Streamable HTTP**
+
 ## エラーハンドリング
 
 - ゼロ除算は適切にエラーを返します
